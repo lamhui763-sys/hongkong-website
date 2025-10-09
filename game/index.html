@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Breakout!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <canvas id="game" width="800" height="600" aria-label="Breakout game canvas"></canvas>
+      <div class="hud">
+        <div class="left">
+          <span class="label">Score</span>
+          <span id="score">0</span>
+        </div>
+        <div class="center">
+          <button id="startBtn" class="btn primary" aria-label="Start or pause the game">Start</button>
+          <button id="restartBtn" class="btn" aria-label="Restart the game">Restart</button>
+        </div>
+        <div class="right">
+          <span class="label">Lives</span>
+          <span id="lives">3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="overlay">
+      <div class="panel">
+        <h1 id="overlayTitle">Breakout</h1>
+        <p id="overlaySubtitle">Press Start or Space to play</p>
+        <ul class="help">
+          <li><strong>Move:</strong> Left/Right Arrow or A/D, Mouse, or Touch</li>
+          <li><strong>Pause:</strong> Space or P</li>
+          <li><strong>Restart:</strong> R</li>
+        </ul>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
