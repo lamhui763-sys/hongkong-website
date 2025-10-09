@@ -1,4 +1,4 @@
-/* 全局样式 */
+/* Global Styles */
 * {
     margin: 0;
     padding: 0;
@@ -6,282 +6,403 @@
 }
 
 body {
-    font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
-    line-height: 1.6;
-    color: #333;
-    background-color: #f8f9fa;
+    font-family: 'Orbitron', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+/* Game Container */
+.game-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #0c0c0c 100%);
 }
 
-/* 头部样式 */
-header {
-    background-color: #e63946;
-    color: white;
-    padding: 1rem 0;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+/* Header Styles */
+.game-header {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(78, 205, 196, 0.3);
+    position: relative;
+    overflow: hidden;
 }
 
-header h1 {
+.game-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.game-title {
     text-align: center;
+    font-size: 3rem;
+    font-weight: 900;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
     margin-bottom: 1rem;
-    font-size: 2.5rem;
+    letter-spacing: 3px;
 }
 
-nav ul {
+.score-board {
     display: flex;
     justify-content: center;
-    list-style: none;
-}
-
-nav ul li {
-    margin: 0 15px;
-}
-
-nav ul li a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
-    transition: background-color 0.3s;
-}
-
-nav ul li a:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-/* 主要内容样式 */
-main {
-    padding: 2rem 0;
-}
-
-section {
-    margin-bottom: 3rem;
-    background-color: white;
-    border-radius: 10px;
-    padding: 2rem;
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
-}
-
-section h2 {
-    color: #e63946;
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid #e63946;
-}
-
-section p {
-    margin-bottom: 1rem;
-    font-size: 1.05rem;
-}
-
-/* 景点卡片样式 */
-.attraction-cards {
-    display: flex;
+    gap: 2rem;
     flex-wrap: wrap;
-    gap: 20px;
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.score-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 0.2rem;
+}
+
+.score-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4ecdc4;
+    text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+}
+
+/* Main Game Area */
+.game-main {
+    flex: 1;
+    display: flex;
     justify-content: center;
+    align-items: flex-start;
+    padding: 2rem;
+    gap: 2rem;
 }
 
-.card {
-    flex: 1 1 300px;
-    max-width: 350px;
-    background-color: #fff;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
-    padding: 0;
+.game-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.card-image {
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
+#gameCanvas {
+    border: 3px solid #4ecdc4;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(78, 205, 196, 0.4);
+    background: #1a1a2e;
+    position: relative;
 }
 
-.card-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s;
+/* Game Screens */
+.start-screen,
+.game-over,
+.pause-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid #4ecdc4;
+    box-shadow: 0 0 40px rgba(78, 205, 196, 0.3);
+    backdrop-filter: blur(10px);
+    z-index: 10;
 }
 
-.card:hover .card-image img {
-    transform: scale(1.05);
+.start-screen h2,
+.game-over h2,
+.pause-screen h2 {
+    color: #4ecdc4;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
 }
 
-.card-content {
+.start-screen p,
+.game-over p,
+.pause-screen p {
+    margin-bottom: 1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.game-btn {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+    color: #1a1a2e;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+}
+
+.game-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+    background: linear-gradient(135deg, #5dd5cc 0%, #4fb09d 100%);
+}
+
+.game-btn:active {
+    transform: translateY(0);
+}
+
+.new-high-score {
+    color: #ffd700;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Game Controls */
+.game-controls {
+    background: rgba(0, 0, 0, 0.3);
     padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid rgba(78, 205, 196, 0.3);
+    backdrop-filter: blur(10px);
+    min-width: 300px;
 }
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-}
-
-.card h3 {
-    color: #1d3557;
-    margin-bottom: 0.8rem;
-}
-
-/* 页脚样式 */
-footer {
-    background-color: #1d3557;
-    color: white;
-    text-align: center;
-    padding: 1.5rem 0;
-    margin-top: 2rem;
-}
-
-/* 一日游指南样式 */
-.itinerary-overview {
-    text-align: center;
+.control-section {
     margin-bottom: 2rem;
 }
 
-.itinerary-map {
-    margin-top: 1.5rem;
-}
-
-.map-button {
-    background-color: #457b9d;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    padding: 10px 20px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.map-button:hover {
-    background-color: #1d3557;
-}
-
-/* 时间轴样式 */
-.timeline {
-    position: relative;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px 0;
-}
-
-.timeline::after {
-    content: '';
-    position: absolute;
-    width: 6px;
-    background-color: #e63946;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    margin-left: -3px;
-    border-radius: 10px;
-}
-
-.timeline-item {
-    padding: 10px 40px;
-    position: relative;
-    width: 50%;
-    box-sizing: border-box;
-}
-
-.timeline-item:nth-child(odd) {
-    left: 0;
-}
-
-.timeline-item:nth-child(even) {
-    left: 50%;
-}
-
-.timeline-time {
-    font-weight: bold;
-    color: #e63946;
-    margin-bottom: 10px;
+.control-section h3 {
+    color: #4ecdc4;
+    margin-bottom: 1rem;
     text-align: center;
+    font-size: 1.2rem;
+    text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
 }
 
-.timeline-content {
-    padding: 20px;
-}
-
-/* 旅游小贴士样式 */
-.travel-tips {
-    background-color: #f1faee;
-    border-left: 4px solid #457b9d;
-    padding: 1.5rem;
-    margin-top: 2rem;
-    border-radius: 0 8px 8px 0;
-}
-
-.travel-tips h3 {
-    color: #1d3557;
+.control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
     margin-bottom: 1rem;
 }
 
-.travel-tips ul {
-    list-style-type: none;
-    padding-left: 0;
+.control-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background: rgba(78, 205, 196, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(78, 205, 196, 0.2);
 }
 
-.travel-tips ul li {
-    position: relative;
-    padding-left: 25px;
-    margin-bottom: 0.8rem;
-    line-height: 1.6;
+.key {
+    background: #4ecdc4;
+    color: #1a1a2e;
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 30px;
+    text-align: center;
 }
 
-.travel-tips ul li::before {
-    content: '✓';
-    color: #457b9d;
-    font-weight: bold;
-    position: absolute;
-    left: 0;
+.action {
+    font-size: 0.9rem;
+    opacity: 0.9;
 }
 
-/* 响应式样式 */
-@media (max-width: 768px) {
-    header h1 {
-        font-size: 2rem;
-    }
+/* Mobile Controls */
+.mobile-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
 
-    nav ul {
+.mobile-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.mobile-btn {
+    background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+    color: #1a1a2e;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+}
+
+.mobile-btn:active {
+    transform: translateY(0);
+}
+
+/* Footer */
+.game-footer {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0c0c0c 100%);
+    text-align: center;
+    padding: 1rem;
+    border-top: 2px solid rgba(78, 205, 196, 0.3);
+}
+
+.game-footer p {
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .game-main {
         flex-direction: column;
         align-items: center;
-    }
-
-    nav ul li {
-        margin: 5px 0;
-    }
-
-    .attraction-cards {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .card {
-        max-width: 100%;
+        padding: 1rem;
     }
     
-    /* 时间轴响应式 */
-    .timeline::after {
-        left: 31px;
-    }
-    
-    .timeline-item {
+    .game-controls {
+        min-width: auto;
         width: 100%;
-        padding-left: 70px;
-        padding-right: 25px;
-        left: 0 !important;
+        max-width: 600px;
     }
 }
 
-/* 平滑滚动 */
-html {
-    scroll-behavior: smooth;
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+    
+    .score-board {
+        gap: 1rem;
+    }
+    
+    .score-item {
+        padding: 0.3rem 0.8rem;
+    }
+    
+    .score-value {
+        font-size: 1.2rem;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+    
+    .start-screen,
+    .game-over,
+    .pause-screen {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    
+    .start-screen h2,
+    .game-over h2,
+    .pause-screen h2 {
+        font-size: 1.5rem;
+    }
+    
+    .game-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-header {
+        padding: 1rem;
+    }
+    
+    .game-title {
+        font-size: 1.5rem;
+    }
+    
+    .score-board {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .score-item {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.5rem 1rem;
+    }
+    
+    .control-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .mobile-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+}
+
+/* Smooth animations */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4ecdc4;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5dd5cc;
 }
